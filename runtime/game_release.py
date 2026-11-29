@@ -7,6 +7,7 @@ import platform
 import re
 import shutil
 import tempfile
+import time
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
@@ -17,7 +18,7 @@ ARCHIVE_LIMIT = 256 * 1024 * 1024
 
 
 def official_download(path, timeout):
-    request = Request(SITE + path, headers={"User-Agent": "Homepute/1.2 (Terraria dedicated server installer)", "Accept": "*/*"})
+    request = Request(SITE + path, headers={"User-Agent": "Homepute/1.2 (Terraria dedicated server installer)", "Accept": "*/*", "Cache-Control": "no-cache"})
     return urlopen(request, timeout=timeout)
 
 
@@ -94,17 +95,20 @@ def checkpoint_world(directory, target_version):
 
 
 def game_directory(selection):
-    try:
+    if selection.strip().upper() == "LATEST":
+        for attempt in range(3):
+            try:
+                version = resolve_release("LATEST")
+                break
+            except (OSError, ValueError) as error:
+                if attempt == 2:
+                    raise RuntimeError(
+                        "Could not verify the latest PC Terraria server with Re-Logic. "
+                        "Retry when online or choose an exact installed game version to start offline."
+                    ) from error
+                time.sleep(1 + attempt)
+    else:
         version = resolve_release(selection)
-    except (OSError, ValueError) as error:
-        if selection.strip().upper() != "LATEST":
-            raise
-        # Stay on the last resolved release during a feed outage.
-        marker = Path("/config/.last-terraria-release")
-        version = marker.read_text().strip() if marker.is_file() else BUNDLED
-        if not re.fullmatch(r"\d{3,8}", version):
-            raise ValueError("Invalid cached Terraria release") from error
-        print(f"Terraria release feed unavailable, using cached release {version}", flush=True)
     dest = Path("/vanilla") if version == BUNDLED else Path.home() / ("game-" + version)
     if not (dest / "TerrariaServer.exe").is_file():
         url = f"/api/download/pc-dedicated-server/terraria-server-{version}.zip"

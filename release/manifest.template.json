@@ -92,7 +92,7 @@
       {
         "key": "gameVersion",
         "label": "Terraria version",
-        "description": "Use LATEST for the current PC release, or enter an exact dedicated-server version such as 1.4.4.9.",
+        "description": "LATEST checks Re-Logic for the current PC dedicated server each time the unit starts. An exact installed version can start offline.",
         "type": "string",
         "required": true,
         "default": "LATEST"
@@ -302,6 +302,15 @@
     "canvas": {
       "fields": [
         {
+          "key": "terraria.version",
+          "label": "Running Terraria version",
+          "source": {
+            "type": "runtime",
+            "key": "terraria.version"
+          },
+          "format": "text"
+        },
+        {
           "key": "terraria.lanAddress",
           "label": "Terraria local network",
           "source": {
@@ -332,15 +341,6 @@
             "key": "network.terraria.publicStatus"
           },
           "actionId": "homepute.network.retry"
-        },
-        {
-          "key": "terraria.version",
-          "label": "Game version",
-          "source": {
-            "type": "runtime",
-            "key": "terraria.version"
-          },
-          "format": "text"
         },
         {
           "key": "terraria.world",
