@@ -232,7 +232,8 @@ master, slave = pty.openpty()
 MASTER_FD = master
 game_dir, RELEASE = game_directory(os.environ.get("TERRARIA_VERSION", "LATEST"))
 checkpoint_world(Path(WORLD_PATH).parent, RELEASE)
-launcher = ["mono", game_dir / "TerrariaServer.exe"]
+# Homepute serves direct TCP. The optional Steam transport ships x86 native libraries.
+launcher = ["mono", game_dir / "TerrariaServer.exe", "-nogns"]
 os.environ["MONO_IOMAP"] = "all"
 PROCESS = subprocess.Popen(
     [*launcher, "-ip", "0.0.0.0", "-config", "/config/serverconfig.txt", "-banlist", "/config/banlist.txt"],
