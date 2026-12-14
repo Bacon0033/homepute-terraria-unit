@@ -80,6 +80,203 @@
         "source": "config",
         "configKey": "gameVersion",
         "format": "string"
+      },
+      {
+        "name": "TERRARIA_DIFFICULTY",
+        "source": "config",
+        "configKey": "worldDifficulty",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED",
+        "source": "config",
+        "configKey": "worldSeed",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_EVIL",
+        "source": "config",
+        "configKey": "worldEvil",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_CELEBRATION",
+        "source": "config",
+        "configKey": "seed_celebration",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_THECONSTANT",
+        "source": "config",
+        "configKey": "seed_theconstant",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_NOTTHEBEES",
+        "source": "config",
+        "configKey": "seed_notthebees",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_NOTRAPS",
+        "source": "config",
+        "configKey": "seed_notraps",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_FORTHEWORTHY",
+        "source": "config",
+        "configKey": "seed_fortheworthy",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_REMIX",
+        "source": "config",
+        "configKey": "seed_remix",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_DRUNK",
+        "source": "config",
+        "configKey": "seed_drunk",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SEED_ZENITH",
+        "source": "config",
+        "configKey": "seed_zenith",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_ROLLBACKS",
+        "source": "config",
+        "configKey": "worldBackups",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SLOW_LIQUIDS",
+        "source": "config",
+        "configKey": "slowLiquids",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_NPC_STREAM",
+        "source": "config",
+        "configKey": "npcStream",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_SECURE",
+        "source": "config",
+        "configKey": "secure",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_ANNOUNCEMENTS",
+        "source": "config",
+        "configKey": "announcementBoxes",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_ANNOUNCEMENT_RANGE",
+        "source": "config",
+        "configKey": "announcementRange",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_TIME_SETFROZEN",
+        "source": "config",
+        "configKey": "journey_time_setfrozen",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_TIME_SETDAWN",
+        "source": "config",
+        "configKey": "journey_time_setdawn",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_TIME_SETNOON",
+        "source": "config",
+        "configKey": "journey_time_setnoon",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_TIME_SETDUSK",
+        "source": "config",
+        "configKey": "journey_time_setdusk",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_TIME_SETMIDNIGHT",
+        "source": "config",
+        "configKey": "journey_time_setmidnight",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_GODMODE",
+        "source": "config",
+        "configKey": "journey_godmode",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_WIND_SETSTRENGTH",
+        "source": "config",
+        "configKey": "journey_wind_setstrength",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_RAIN_SETSTRENGTH",
+        "source": "config",
+        "configKey": "journey_rain_setstrength",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_TIME_SETSPEED",
+        "source": "config",
+        "configKey": "journey_time_setspeed",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_RAIN_SETFROZEN",
+        "source": "config",
+        "configKey": "journey_rain_setfrozen",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_WIND_SETFROZEN",
+        "source": "config",
+        "configKey": "journey_wind_setfrozen",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_INCREASEPLACEMENTRANGE",
+        "source": "config",
+        "configKey": "journey_increaseplacementrange",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_SETDIFFICULTY",
+        "source": "config",
+        "configKey": "journey_setdifficulty",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_BIOMESPREAD_SETFROZEN",
+        "source": "config",
+        "configKey": "journey_biomespread_setfrozen",
+        "format": "string"
+      },
+      {
+        "name": "TERRARIA_JOURNEY_SETSPAWNRATE",
+        "source": "config",
+        "configKey": "journey_setspawnrate",
+        "format": "string"
+      },
+      {
+        "name": "HOMEPUTE_BEFORE_CONFIG_CHANGE",
+        "source": "literal",
+        "value": "{\"argv\":[\"python3\",\"/opt/homepute/prepare_config_change.py\"],\"timeoutSeconds\":125}"
       }
     ],
     "stdio": {
@@ -146,6 +343,674 @@
             "value": "3"
           }
         ]
+      },
+      {
+        "key": "worldDifficulty",
+        "label": "World difficulty",
+        "description": "Keep existing preserves a saved world and creates new worlds in Classic. Changing difficulty backs up the save and keeps its progression. Journey worlds require Journey characters.",
+        "type": "select",
+        "required": true,
+        "default": "keep",
+        "options": [
+          {
+            "label": "Keep existing · Classic for new worlds",
+            "value": "keep"
+          },
+          {
+            "label": "Classic",
+            "value": "0"
+          },
+          {
+            "label": "Expert",
+            "value": "1"
+          },
+          {
+            "label": "Master",
+            "value": "2"
+          },
+          {
+            "label": "Journey",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "key": "worldSeed",
+        "label": "World seed",
+        "description": "Used at creation. Leave empty for a random seed, enter seed text, or paste a full Terraria seed.",
+        "type": "string",
+        "required": false,
+        "default": ""
+      },
+      {
+        "key": "worldEvil",
+        "label": "World evil",
+        "description": "Used at creation. Pick Corruption or Crimson, or let Terraria choose using your seed.",
+        "type": "select",
+        "required": true,
+        "default": "0",
+        "options": [
+          {
+            "label": "Use seed or choose randomly",
+            "value": "0"
+          },
+          {
+            "label": "Corruption",
+            "value": "1"
+          },
+          {
+            "label": "Crimson",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "key": "showSpecialSeeds",
+        "label": "Special seed options",
+        "description": "Show individual secret world seeds for generation. Enabled seeds apply when the world is created.",
+        "type": "boolean",
+        "required": true,
+        "default": false
+      },
+      {
+        "key": "seed_celebration",
+        "label": "Celebrationmk10",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "seed_theconstant",
+        "label": "The Constant",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "seed_notthebees",
+        "label": "Not the bees",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "seed_notraps",
+        "label": "No traps",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "seed_fortheworthy",
+        "label": "For the worthy",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "seed_remix",
+        "label": "Don’t dig up",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "seed_drunk",
+        "label": "Drunk world",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "seed_zenith",
+        "label": "Get fixed boi",
+        "description": "Enables this special seed at world creation. Terraria can combine special seeds.",
+        "type": "boolean",
+        "required": true,
+        "default": false,
+        "visibleWhen": {
+          "key": "showSpecialSeeds",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "worldBackups",
+        "label": "Rolling world backups",
+        "description": "Number of previous world saves the server keeps on disk.",
+        "type": "number",
+        "required": true,
+        "default": 2,
+        "min": 1,
+        "max": 99
+      },
+      {
+        "key": "slowLiquids",
+        "label": "Wait for liquids to settle",
+        "description": "Wait for longer liquid settling during startup.",
+        "type": "boolean",
+        "required": true,
+        "default": false
+      },
+      {
+        "key": "npcStream",
+        "label": "Enemy update interval",
+        "description": "Lower values send enemy updates more often and use more bandwidth. Zero disables NPC streaming.",
+        "type": "number",
+        "required": true,
+        "default": 60,
+        "min": 0,
+        "max": 255
+      },
+      {
+        "key": "secure",
+        "label": "Additional cheat protection",
+        "description": "Enable the dedicated server’s built-in additional checks.",
+        "type": "boolean",
+        "required": true,
+        "default": true
+      },
+      {
+        "key": "announcementBoxes",
+        "label": "Announcement boxes",
+        "description": "Allow wired announcement boxes to send messages.",
+        "type": "boolean",
+        "required": true,
+        "default": true
+      },
+      {
+        "key": "announcementRange",
+        "label": "Announcement range",
+        "description": "Distance in pixels. Use -1 to broadcast server-wide.",
+        "type": "number",
+        "required": true,
+        "default": -1,
+        "min": -1,
+        "max": 1000000,
+        "visibleWhen": {
+          "key": "announcementBoxes",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "showJourneyPowers",
+        "label": "Journey power permissions",
+        "description": "Show access controls for individual Journey powers. These have an effect only in Journey worlds.",
+        "type": "boolean",
+        "required": true,
+        "default": false
+      },
+      {
+        "key": "journey_time_setfrozen",
+        "label": "Freeze time",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_time_setdawn",
+        "label": "Set dawn",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_time_setnoon",
+        "label": "Set noon",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_time_setdusk",
+        "label": "Set dusk",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_time_setmidnight",
+        "label": "Set midnight",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_godmode",
+        "label": "Godmode",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_wind_setstrength",
+        "label": "Wind strength",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_rain_setstrength",
+        "label": "Rain intensity",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_time_setspeed",
+        "label": "Time speed",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_rain_setfrozen",
+        "label": "Freeze rain",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_wind_setfrozen",
+        "label": "Freeze wind",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_increaseplacementrange",
+        "label": "Placement range",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_setdifficulty",
+        "label": "Enemy difficulty",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_biomespread_setfrozen",
+        "label": "Freeze biome spread",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      {
+        "key": "journey_setspawnrate",
+        "label": "Enemy spawn rate",
+        "description": "Who can change this Journey power.",
+        "type": "select",
+        "required": true,
+        "default": "2",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "2"
+          },
+          {
+            "label": "Host only",
+            "value": "1"
+          },
+          {
+            "label": "Locked",
+            "value": "0"
+          }
+        ],
+        "visibleWhen": {
+          "key": "showJourneyPowers",
+          "values": [
+            "true"
+          ]
+        }
       },
       {
         "key": "maxPlayers",
@@ -283,7 +1148,7 @@
     }
   },
   "lifecycle": {
-    "stopGraceSeconds": 30,
+    "stopGraceSeconds": 300,
     "restartPolicy": "unless-stopped",
     "restartMaximumRetries": 5
   },

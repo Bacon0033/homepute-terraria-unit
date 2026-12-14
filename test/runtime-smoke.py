@@ -32,9 +32,6 @@ def call(port, path, value=None, headers=None):
     finally:
         con.close()
 
-def fingerprint():
-    return engine("exec", name, "python3", "-c", "import hashlib;print(hashlib.sha256(open('/config/homepute.wld','rb').read()).hexdigest())")
-
 engine("volume", "create", volume)
 try:
     for boot in (1, 2):
@@ -42,6 +39,7 @@ try:
             reservation.bind(("127.0.0.1", 0))
             advertised = reservation.getsockname()[1]
         engine("run", "-d", "--name", name, "-e", "TERRARIA_HOST_PORT=" + str(advertised), "-p", f"127.0.0.1:{advertised}:7777/tcp", "-p", "127.0.0.1::8080/tcp",
+               "-e", f"TERRARIA_DIFFICULTY={boot}", "-e", "TERRARIA_SEED=72119", "-e", "TERRARIA_EVIL=2",
                "-e", "TERRARIA_VERSION=1.4.5.8", "-e", "TERRARIA_WORLD_SIZE=1", "-e", "TERRARIA_WORLD_NAME=SDK fixture", "-e", "TERRARIA_CONSOLE_KEY",
                "-e", "HOMEPUTE_API_TOKEN", "-e", "HOMEPUTE_DEPLOYMENT_ID=" + name, "-v", volume + ":/config", image)
         channel = int(engine("port",name,"8080/tcp").split(":")[-1])
@@ -70,15 +68,14 @@ try:
         try:
             if boot == 1 and len(sys.argv) > 2:
                 subprocess.run(["node", str(Path(__file__).with_name("gateway-fixture.cjs")), sys.argv[2], str(game)], check=True, timeout=30)
-            else:
-                for attempt in range(20):
-                    try:
-                        check_world(game)
-                        break
-                    except (ConnectionError, TimeoutError):
-                        if attempt == 19:
-                            raise
-                        time.sleep(1)
+            for attempt in range(20):
+                try:
+                    identity = check_world(game, expected_mode=boot)
+                    break
+                except (ConnectionError, TimeoutError):
+                    if attempt == 19:
+                        raise
+                    time.sleep(1)
         except Exception:
             print(engine("logs", "--tail", "30", name)[-3600:], file=sys.stderr)
             print(engine("exec", name, "cat", "/proc/net/tcp", "/proc/net/tcp6"), file=sys.stderr)
@@ -104,7 +101,20 @@ try:
         assert call(channel,"/actions/console",{"command":"playing"},{"Authorization":"Bearer "+secret,"X-Homepute-Deployment":name})[0] == 200
         assert call(channel,"/v1/channel")[1]["logs"]==[]
         if boot==2:
-            assert fingerprint()==before, "World contents changed before gameplay on second boot"
+            assert identity == first_identity, "Changing difficulty replaced the world"
+            verify = """from pathlib import Path
+import hashlib, struct, sys
+sys.path.insert(0, '/opt/homepute')
+from world_settings import difficulty_field
+p = Path('/config/homepute.wld')
+original = (p.parent / 'difficulty-backups' / (sys.argv[1]+'.wld')).read_bytes()
+offset, original_mode = difficulty_field(original)
+assert hashlib.sha256(original).hexdigest() == sys.argv[1] and original_mode == 1
+assert p.read_bytes() == original[:offset] + struct.pack('<i', 2) + original[offset+4:]
+"""
+            engine("exec", name, "python3", "-c", verify, before)
+        else:
+            first_identity = identity
         engine("stop","-t","45",name)
         if boot==1:
             copy=engine("run","--rm","--entrypoint","python3","-v",volume+":/saved:ro",image,"-c","import hashlib;print(hashlib.sha256(open('/saved/homepute.wld','rb').read()).hexdigest())")

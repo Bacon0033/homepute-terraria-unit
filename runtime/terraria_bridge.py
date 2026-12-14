@@ -7,6 +7,7 @@ import os
 import pty
 import re
 from pathlib import Path
+from world_settings import UnsupportedDifficultyVersion, announcement_args, apply_difficulty, world_config
 from game_release import checkpoint_world, game_directory
 import select
 import signal
@@ -20,6 +21,7 @@ ADVERTISED_PORT = int(os.environ.get("TERRARIA_HOST_PORT", str(GAME_PORT)))
 ADMIN_PORT = int(os.environ.get("HOMEPUTE_CHANNEL_PORT", "8080"))
 WORLD_NAME = os.environ.get("TERRARIA_WORLD_NAME", "Homepute World")[:80]
 WORLD_SIZE = max(1, min(3, int(os.environ.get("TERRARIA_WORLD_SIZE", "2"))))
+DIFFICULTY = os.environ.get("TERRARIA_DIFFICULTY", "keep")
 MAX_PLAYERS = max(1, min(255, int(os.environ.get("TERRARIA_MAX_PLAYERS", "8"))))
 PASSWORD = os.environ.get("TERRARIA_PASSWORD", "")[:128]
 MOTD = os.environ.get("TERRARIA_MOTD", "Hosted on Homepute")[:256]
@@ -62,7 +64,7 @@ def write_config():
         f"password={PASSWORD}",
         f"motd={MOTD}",
         "upnp=0",
-        "secure=1",
+        *world_config(os.environ, WORLD_SIZE, DIFFICULTY),
         "language=en-US",
     ]
     with open("/config/serverconfig.txt", "w", encoding="utf-8") as config:
@@ -204,13 +206,21 @@ class Handler(BaseHTTPRequestHandler):
         return
 
 
-def shutdown(_signal, _frame):
+# Terraria serializes the world as part of its normal exit command. Leave the
+# full manifest grace period to the game, including on slower emulated hosts.
+shutdown_requested = threading.Event()
+
+
+def request_shutdown(_signal, _frame):
+    shutdown_requested.set()
+
+
+def world_save_stamp():
     try:
-        send_command("exit")
-        PROCESS.wait(timeout=20)
-    except Exception:
-        if PROCESS and PROCESS.poll() is None:
-            PROCESS.terminate()
+        stat = os.stat(WORLD_PATH)
+        return stat.st_ino, stat.st_size, stat.st_mtime_ns
+    except FileNotFoundError:
+        return None
 
 
 # Older releases created root-owned worlds. Migrate only the dedicated volume,
@@ -232,11 +242,15 @@ master, slave = pty.openpty()
 MASTER_FD = master
 game_dir, RELEASE = game_directory(os.environ.get("TERRARIA_VERSION", "LATEST"))
 checkpoint_world(Path(WORLD_PATH).parent, RELEASE)
-# Homepute serves direct TCP. The optional Steam transport ships x86 native libraries.
+try:
+    apply_difficulty(Path(WORLD_PATH), DIFFICULTY)
+except UnsupportedDifficultyVersion as error:
+    print(str(error), flush=True)
+# Direct-IP servers use TCP. The optional GNS library only ships for Linux x86-64.
 launcher = ["mono", game_dir / "TerrariaServer.exe", "-nogns"]
 os.environ["MONO_IOMAP"] = "all"
 PROCESS = subprocess.Popen(
-    [*launcher, "-ip", "0.0.0.0", "-config", "/config/serverconfig.txt", "-banlist", "/config/banlist.txt"],
+    [*launcher, "-ip", "0.0.0.0", "-config", "/config/serverconfig.txt", "-banlist", "/config/banlist.txt", *announcement_args(os.environ)],
     cwd=game_dir,
     stdin=slave,
     stdout=slave,
@@ -244,16 +258,27 @@ PROCESS = subprocess.Popen(
     close_fds=True,
 )
 os.close(slave)
-signal.signal(signal.SIGTERM, shutdown)
-signal.signal(signal.SIGINT, shutdown)
+signal.signal(signal.SIGTERM, request_shutdown)
+signal.signal(signal.SIGINT, request_shutdown)
 threading.Thread(target=measure_game, daemon=True).start()
 threading.Thread(target=read_output, daemon=True).start()
 threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", ADMIN_PORT), Handler).serve_forever, daemon=True).start()
 event("presentation.update", {"terraria.world": WORLD_NAME, "terraria.gamePort": ADVERTISED_PORT})
 while PROCESS.poll() is None:
+    if shutdown_requested.is_set():
+        before = world_save_stamp()
+        ready = STATE["ready"]
+        try:
+            send_command("exit")
+        except RuntimeError:
+            if PROCESS.poll() is None:
+                raise
+        code = PROCESS.wait()
+        after = world_save_stamp()
+        if code == 0 and ready and (after is None or after == before):
+            print("Terraria exited before a new world save could be confirmed.", flush=True)
+            raise SystemExit(1)
+        break
     event("metric.update", {"terraria.uptimeSeconds": int(time.time() - STATE["startedAt"]), "terraria.commands": STATE["commands"]})
-    try:
-        PROCESS.wait(timeout=15)
-    except subprocess.TimeoutExpired:
-        pass
+    shutdown_requested.wait(15)
 raise SystemExit(PROCESS.returncode or 0)

@@ -31,6 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           curl --fail --location --retry 2 https://www.terraria.org/api/download/pc-dedicated-server/terraria-server-1458.zip -o runtime/terraria-server.zip
+          python3 -B -m unittest discover -s test -p "*_test.py"
           docker build -t local/terraria:acceptance runtime
           python3 test/runtime-smoke.py local/terraria:acceptance
 

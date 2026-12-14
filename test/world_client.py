@@ -4,7 +4,7 @@ import struct
 import sys
 import time
 
-def check_world(port):
+def check_world(port, expected_mode=None):
     # Desktop release 326 is the curRelease constant in the pinned 1.4.5.8 server.
     def packet(kind, data=b""):
         return struct.pack("<HB", len(data) + 3, kind) + data
@@ -29,7 +29,12 @@ def check_world(port):
         for _ in range(16):
             kind, data = receive()
             if kind == 7:
-                assert b"SDK fixture" in data, "Wrong world in the server response"
+                length = data[22]  # .NET string length for this short ASCII fixture name.
+                end = 23 + length
+                assert data[23:end] == b"SDK fixture", "Wrong world in the server response"
+                if expected_mode is not None:
+                    assert data[end] == expected_mode, "World reported the wrong difficulty"
+                identity = data[18:22] + data[end + 1:end + 17]
                 # Finish the read-only session without discarding queued game data.
                 sock.shutdown(socket.SHUT_WR)
                 deadline = time.monotonic() + 3
@@ -40,7 +45,7 @@ def check_world(port):
                             break
                     except TimeoutError:
                         break
-                return
+                return identity
         raise AssertionError("World information was not delivered")
 
 
